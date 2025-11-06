@@ -1,0 +1,16 @@
+<?php
+namespace App\Models;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Customer extends Model
+{
+    use HasFactory;
+    protected $primaryKey = 'id_customer';
+    protected $fillable = ['nama_customer', 'perusahaan_cust', 'alamat'];
+
+    public function fakturs()
+    {
+        return $this->hasMany(Faktur::class, 'id_customer');
+    }
+}
